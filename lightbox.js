@@ -23,7 +23,7 @@
     if (!multi || j === start) { big.src = open.querySelector('img').src; big.alt = open.querySelector('img').alt; }
     else { big.src = src(j); big.alt = links[j].getAttribute('title') || ''; }
     if (multi) {
-      cap.innerHTML = ''; var t = document.createElement('div'); t.textContent = (links[j].getAttribute('title') || '') + '  \u00b7  ' + (j + 1) + ' of ' + links.length; var h = document.createElement('div'); h.className = 'lightbox-help'; h.textContent = 'Arrow buttons, arrow keys or swipe to browse. Click anywhere else to close.'; cap.appendChild(t); cap.appendChild(h);
+      cap.innerHTML = ''; var t = document.createElement('div'); t.textContent = (links[j].getAttribute('title') || '') + '  \u00b7  ' + (j + 1) + ' of ' + links.length; var h = document.createElement('div'); h.className = 'lightbox-help'; h.textContent = 'Use the arrows or swipe. ' + ((window.matchMedia && matchMedia('(hover: none)').matches) ? 'Tap' : 'Click') + ' anywhere else to close.'; cap.appendChild(t); cap.appendChild(h);
       prev.hidden = j === 0; next.hidden = j === links.length - 1;
       warm(j - 1); warm(j + 1);
     }
