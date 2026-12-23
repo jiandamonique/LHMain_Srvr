@@ -13,3 +13,20 @@
   box.addEventListener('click', function () { box.close(); });   // click anywhere (image, backdrop) closes
   box.addEventListener('close', function () { document.documentElement.style.overflow = ''; big.removeAttribute('src'); });
 })();
+/* Collection filmstrip: scroll buttons, current photograph centered, arrow keys move between photographs. */
+(function () {
+  var fs = document.querySelector('.filmstrip'); if (!fs) return;
+  var ol = fs.querySelector('ol'), cur = fs.querySelector('[aria-current]');
+  if (cur) { var x = cur.parentNode.offsetLeft - (ol.clientWidth - cur.parentNode.offsetWidth) / 2; ol.scrollTo({left: Math.max(0, x), behavior: 'auto'}); }
+  Array.prototype.forEach.call(fs.querySelectorAll('.fs-btn'), function (b) {
+    b.addEventListener('click', function () { ol.scrollBy({left: ol.clientWidth * 0.8 * Number(b.getAttribute('data-dir'))}); });
+  });
+  var links = Array.prototype.slice.call(ol.querySelectorAll('a')), i = links.indexOf(cur);
+  document.addEventListener('keydown', function (ev) {
+    var box = document.getElementById('lightbox');
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || (box && box.open)) return;
+    var t = ev.target && ev.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    if (ev.key === 'ArrowLeft' && i > 0) location.href = links[i - 1].href;
+    if (ev.key === 'ArrowRight' && i > -1 && i < links.length - 1) location.href = links[i + 1].href;
+  });
+})();
